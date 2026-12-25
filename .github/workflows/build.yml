@@ -5,7 +5,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o KimiSky-source.zip
+      - run: |
+          ls -la
+          if ls *.zip >/dev/null 2>&1; then
+            unzip -o "$(ls -t *.zip | head -n 1)"
+          else
+            echo "FILE ZIP BELUM DIUPLOAD"
+            exit 1
+          fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
